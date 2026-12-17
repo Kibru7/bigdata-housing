@@ -1,0 +1,110 @@
+
+=== STAGE 1: INGEST  [2026-12-15 18:59:03] ===
+[raw/kaggle] rows=1,460 cols=81
+   nulls: none
+[raw/zillow] rows=895 cols=325
+   nulls: 2000-03-31=464, 2000-04-30=463, 2000-05-31=462, 2000-06-30=460, 2000-07-31=458, 2000-08-31=457, 2000-09-30=456, 2000-10-31=455
+[raw/profile] rows=25 cols=5
+   nulls: none
+[raw/listings] rows=1,460 cols=3
+   nulls: none
+[raw/geojson] rows=1 cols=2
+   nulls: none
+Ingest done: 5 sources (2 CSV, 1 JSON, 1 JSON-lines, 1 GeoJSON) saved as Parquet.
+
+=== STAGE 2: CLEAN  [2026-12-15 19:00:12] ===
+[kaggle] raw rows=1,460 -> after de-dup/valid price=1,460; outliers flagged (> 4000 sqft)=4
+[cleaned/housing] rows=1,460 cols=86
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[zillow] wide: 895 regions x 320 months -> long: 237,137 rows
+[cleaned/profile] rows=25 cols=6
+   nulls: none
+[cleaned/listings] rows=1,460 cols=9
+   nulls: none
+[cleaned/geo] rows=25 cols=2
+   nulls: none
+Clean done: 5 cleaned tables in data/cleaned/
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-15 19:01:28] ===
+[join] Zillow on year_month: matched 446/1,460 (30.5%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=107
+   nulls: zhvi_at_sale=1014, lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 4: STORE  [2026-12-15 19:02:25] ===
+[validate] rows=1,460, unique ids OK, sale_price OK
+[processed/housing] rows=1,460 cols=107
+   nulls: zhvi_at_sale=1014, lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[store] neighborhoods=25, months=55, CSVs written to data/processed/csv/
+PIPELINE COMPLETE.
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-15 19:05:47] ===
+[join] Zillow on year_month: matched 446/1,460 (30.5%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=107
+   nulls: zhvi_at_sale=1014, lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 4: STORE  [2026-12-15 19:09:04] ===
+[validate] rows=1,460, unique ids OK, sale_price OK
+[processed/housing] rows=1,460 cols=107
+   nulls: zhvi_at_sale=1014, lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[store] neighborhoods=25, months=55, CSVs written to data/processed/csv/
+PIPELINE COMPLETE.
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-16 13:46:16] ===
+[join] Zillow on year_month: matched 446/1,460 (30.5%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=107
+   nulls: zhvi_at_sale=1014, lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-16 13:51:36] ===
+[join] Zillow on year_month: matched 1,460/1,460 (100.0%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=107
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 4: STORE  [2026-12-16 13:52:24] ===
+[validate] rows=1,460, unique ids OK, sale_price OK
+[processed/housing] rows=1,460 cols=107
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[store] neighborhoods=25, months=55, CSVs written to data/processed/csv/
+PIPELINE COMPLETE.
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-17 01:25:22] ===
+[join] Zillow on year_month: matched 1,460/1,460 (100.0%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=107
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 4: STORE  [2026-12-17 01:26:21] ===
+[validate] rows=1,460, unique ids OK, sale_price OK
+[processed/housing] rows=1,460 cols=107
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[store] neighborhoods=25, months=55, CSVs written to data/processed/csv/
+PIPELINE COMPLETE.
+
+=== STAGE 3: JOIN + ENRICH  [2026-12-17 01:34:38] ===
+[zillow] region='United States' series 2000-03..2026-10; sales 2006-01..2010-07; sale months covered 55/55 (100.0%)
+[join] Zillow on year_month: matched 1,460/1,460 (100.0%)
+[join] Neighborhood profile: matched 1,460/1,460 (100.0%)
+[join] Listing text on id: matched 1,460/1,460 (100.0%)
+[cleaned/housing_enriched] rows=1,460 cols=108
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+Join + enrich done.
+
+=== STAGE 4: STORE  [2026-12-17 01:35:38] ===
+[validate] rows=1,460, unique ids OK, sale_price OK
+[processed/housing] rows=1,460 cols=108
+   nulls: lot_frontage=259, garage_yr_blt=81, mas_vnr_type=8, mas_vnr_area=8, electrical=1
+[store] neighborhoods=25, months=55, CSVs written to data/processed/csv/
+PIPELINE COMPLETE.

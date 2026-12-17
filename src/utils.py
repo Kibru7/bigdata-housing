@@ -43,3 +43,20 @@ def null_report(df, name, top=8):
     log(f"[{name}] rows={n:,} cols={len(df.columns)}")
     log("   nulls: " + (", ".join(f"{c}={v}" for c, v in bad) if bad else "none"))
     return n
+
+
+def check_series_coverage(sales_df, series_df, region, min_coverage):
+    """Stop the pipeline if the Zillow series does not cover the months in which houses were sold."""
+    sale_months = sales_df.select("year_month").distinct()
+    n_sale = sale_months.count()
+    covered = sale_months.join(series_df.select("year_month").distinct(), "year_month", "inner").count()
+    first, last = series_df.agg(F.min("year_month"), F.max("year_month")).first()
+    s_first, s_last = sale_months.agg(F.min("year_month"), F.max("year_month")).first()
+    ratio = covered / n_sale if n_sale else 0.0
+    log(f"[zillow] region='{region}' series {first}..{last}; sales {s_first}..{s_last}; "
+        f"sale months covered {covered}/{n_sale} ({100*ratio:.1f}%)")
+    if ratio < min_coverage:
+        raise SystemExit(
+            f"\nSTOP: the Zillow series '{region}' covers only {100*ratio:.1f}% of the sale months "
+            f"(needs >= {100*min_coverage:.0f}%).\nUse a region whose series starts at {s_first} or earlier "
+            f"(State or County file, or 'United States') and set ZILLOW_REGION in src/config.py.")

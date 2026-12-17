@@ -17,5 +17,6 @@ GEOJSON = RAW / "neighborhoods.geojson"              # neighborhood polygons
 
 # ---- settings ----
 SEED = 42
-ZILLOW_REGION = "Ames, IA"     # RegionName to use for the sale-date join
+ZILLOW_REGION = "United States"   # must cover the 2006-2010 sale months
 OUTLIER_SQFT = 4000            # houses above this living area are flagged (not deleted)
+MIN_ZILLOW_COVERAGE = 0.95   # stop the pipeline if the series covers fewer sale months

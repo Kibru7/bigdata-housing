@@ -5,7 +5,7 @@ join is logged instead.  Output: data/cleaned/housing_enriched/
 """
 from pyspark.sql import functions as F
 from config import *
-from utils import get_spark, log, stage_header, null_report
+from utils import get_spark, log, stage_header, null_report, check_series_coverage
 
 spark = get_spark("03-join-enrich")
 stage_header("STAGE 3: JOIN + ENRICH")
@@ -23,6 +23,8 @@ if zr.count() == 0:
     raise SystemExit(f"Region '{ZILLOW_REGION}' not found in ZHVI. Iowa regions available: {ia}\n"
                      f"Set ZILLOW_REGION in src/config.py to one of them.")
 zr = zr.groupBy("year_month").agg(F.avg("zhvi").alias("zhvi_at_sale"))
+check_series_coverage(h, zr, ZILLOW_REGION, MIN_ZILLOW_COVERAGE)
+zr = zr.withColumn("zhvi_region", F.lit(ZILLOW_REGION))
 zr.write.mode("overwrite").parquet(str(CLEANED / "zhvi_region_monthly"))
 
 df = h.join(zr, "year_month", "left")
